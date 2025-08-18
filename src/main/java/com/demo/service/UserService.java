@@ -1,7 +1,6 @@
 package com.demo.service;
 
 import com.demo.dto.UserDto;
-import com.demo.entity.User;
 
 import java.util.List;
 import java.util.Optional;

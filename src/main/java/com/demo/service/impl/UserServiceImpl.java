@@ -8,27 +8,28 @@ import com.demo.service.UserService;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
+
 
 @Service
 public class UserServiceImpl implements UserService {
 
 
-    private Logger logger = LoggerFactory.getLogger(UserServiceImpl.class);
+    private final Logger logger = LoggerFactory.getLogger(UserServiceImpl.class);
 
     //constructor injection
 
 
-    private UserRepository userRepository;
+    private  final UserRepository userRepository;
 
 
-    private ModelMapper modelMapper;
+    private final ModelMapper modelMapper;
 
 // @Autowired is optional for one constructor
 
@@ -44,8 +45,8 @@ public class UserServiceImpl implements UserService {
         User user = this.modelMapper.map(userDto, User.class);
         User savedUser = this.userRepository.save(user);
         logger.info("End: createUser()");
-        UserDto userDto1 = this.modelMapper.map(savedUser, UserDto.class);
-        return userDto1;
+        AtomicReference<UserDto> userDto1 = new AtomicReference<>(this.modelMapper.map(savedUser, UserDto.class));
+        return userDto1.get();
     }
 
     @Override
