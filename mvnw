@@ -29,71 +29,70 @@
 #   MVNW_VERBOSE - true: enable verbose log; debug: trace the mvnw script; others: silence the output
 # ----------------------------------------------------------------------------
 
-set -euf
-[ "${MVNW_VERBOSE-}" != debug ] || set -x
+ -euf
+[ "{MVNW_VERBOSE-}" != debug ]  set -x
 
 # OS specific support.
-native_path() { printf %s\\n "$1"; }
-case "$(uname)" in
-CYGWIN* | MINGW*)
-  [ -z "${JAVA_HOME-}" ] || JAVA_HOME="$(cygpath --unix "$JAVA_HOME")"
-  native_path() { cygpath --path --windows "$1"; }
+native_path() { printf %s\\n "$1" }
+ "$(uname)"
+CYGWIN | MINGW)
+  [  "${JAVA_HOME-}" ]  JAVA_HOME="$(cygpath --unix "$JAVA_HOME")"
+  native_path() { cygpath --path --windows "$1" }
   ;;
-esac
+
 
 # set JAVACMD and JAVACCMD
 set_java_home() {
   # For Cygwin and MinGW, ensure paths are in Unix format before anything is touched
-  if [ -n "${JAVA_HOME-}" ]; then
-    if [ -x "$JAVA_HOME/jre/sh/java" ]; then
+   [  "${JAVA_HOME-}" ]
+    [ "$JAVA_HOME/jre/sh/java" ]
       # IBM's JDK on AIX uses strange locations for the executables
       JAVACMD="$JAVA_HOME/jre/sh/java"
       JAVACCMD="$JAVA_HOME/jre/sh/javac"
-    else
+
       JAVACMD="$JAVA_HOME/bin/java"
       JAVACCMD="$JAVA_HOME/bin/javac"
 
-      if [ ! -x "$JAVACMD" ] || [ ! -x "$JAVACCMD" ]; then
-        echo "The JAVA_HOME environment variable is not defined correctly, so mvnw cannot run." >&2
-        echo "JAVA_HOME is set to \"$JAVA_HOME\", but \"\$JAVA_HOME/bin/java\" or \"\$JAVA_HOME/bin/javac\" does not exist." >&2
-        return 1
-      fi
-    fi
-  else
+       [   "$JAVACMD" ]  [  "$JAVACCMD" ]
+        echo "The JAVA_HOME environment variable is not defined correctly, so mvnw cannot run."
+        echo "JAVA_HOME is set to \"$JAVA_HOME\", but \"\$JAVA_HOME/bin/java\" or \"\$JAVA_HOME/bin/javac\" does not exist."
+        1
+
+
     JAVACMD="$(
       'set' +e
-      'unset' -f command 2>/dev/null
+      'unset' -f command /dev/null
       'command' -v java
-    )" || :
+    )"  :
     JAVACCMD="$(
       'set' +e
-      'unset' -f command 2>/dev/null
+      'unset' -f command /dev/null
       'command' -v javac
-    )" || :
+    )"  :
 
-    if [ ! -x "${JAVACMD-}" ] || [ ! -x "${JAVACCMD-}" ]; then
-      echo "The java/javac command does not exist in PATH nor is JAVA_HOME set, so mvnw cannot run." >&2
-      return 1
-    fi
-  fi
+     [  "${JAVACMD-}" ]  [  "${JAVACCMD-}" ]
+      echo "The java/javac command does not exist in PATH nor is JAVA_HOME set, so mvnw cannot run."
+       1
+
+
 }
 
 # hash string like Java String::hashCode
 hash_string() {
-  str="${1:-}" h=0
-  while [ -n "$str" ]; do
-    char="${str%"${str#?}"}"
-    h=$(((h * 31 + $(LC_CTYPE=C printf %d "'$char")) % 4294967296))
-    str="${str#?}"
-  done
+  str="${1}" h=0
+   [ -n "$str" ]
+    char="${str"${str?}"}"
+    h=$(((h 31  $(LC_CTYPEC printf d "'$char")) % 4294967296))
+    str="${str?}"
+
   printf %x\\n $h
 }
 
-verbose() { :; }
-[ "${MVNW_VERBOSE-}" != true ] || verbose() { printf %s\\n "${1-}"; }
+verbose() { :}
+[ "${MVNW_VERBOSE-}" != true ]  verbose() { printf %s\\n "${1-}" }
 
 die() {
-  printf %s\\n "$1" >&2
+  printf %s\\n "$1"
   exit 1
 }
 
@@ -102,7 +101,7 @@ trim() {
   #   Trims trailing and leading whitespace, carriage returns, tabs, and linefeeds.
   #   Needed for removing poorly interpreted newline sequences when running in more
   #   exotic environments such as mingw bash on Windows.
-  printf "%s" "${1}" | tr -d '[:space:]'
+  printf "%s" "${1}"  tr -d '[:space:]'
 }
 
 # parse distributionUrl and optional distributionSha256Sum, requires .mvn/wrapper/maven-wrapper.properties
